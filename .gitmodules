@@ -1,0 +1,3 @@
+[submodule "opensips-docs"]
+	path = opensips-docs
+	url = git@github.com:OpenSIPS/opensips-docs.git
