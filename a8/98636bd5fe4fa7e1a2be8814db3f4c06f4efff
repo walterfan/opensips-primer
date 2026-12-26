@@ -1,0 +1,31 @@
+.gitignore
+  s_4b486f3c553061::t_489edc015a2efe 224-226
+pytest.ini
+  s_4b486f3c553061::t_de3c14ec574aca 1-5
+tests/conftest.py
+  s_4b486f3c553061::t_7c5dd89f8f0499 1-232
+tests/scenarios/dialog-uac.xml
+  s_4b486f3c553061::t_8e711817f6ec0d 1-53
+tests/scenarios/dialog-uas.xml
+  s_4b486f3c553061::t_6469043b368c65 1-50
+tests/sip_scenarios.py
+  s_4b486f3c553061::t_dfb58ee5c39caa 1-93
+tests/test_proxy.py
+  s_4b486f3c553061::t_47120624c47e9f 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "a898636bd5fe4fa7e1a2be8814db3f4c06f4efff",
+  "prompts": {},
+  "sessions": {
+    "s_4b486f3c553061": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ada5-13b5-7071-98e7-d9df23bc60ad",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Walter Fan <walter.fan@zoom.us>"
+    }
+  }
+}
