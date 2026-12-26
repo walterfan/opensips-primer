@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario name="Proxy dialog UAC">
+  <send retrans="500" start_txn="invite">
+    <![CDATA[
+INVITE sip:1001@[remote_ip]:[remote_port] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port];branch=[branch]
+From: <sip:alice@[local_ip]>;tag=[call_number]
+To: <sip:1001@[remote_ip]>
+Call-ID: [call_id]
+CSeq: 1 INVITE
+Contact: <sip:alice@[local_ip]:[local_port]>
+Max-Forwards: 70
+X-Test-Scenario: proxy-dialog
+Content-Length: 0
+
+    ]]>
+  </send>
+
+  <recv response="100" optional="true" response_txn="invite"/>
+  <recv response="180" response_txn="invite" timeout="3000"/>
+  <recv response="200" response_txn="invite" rrs="true" timeout="3000"/>
+
+  <send ack_txn="invite">
+    <![CDATA[
+ACK [next_url] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port];branch=[branch]
+From: <sip:alice@[local_ip]>;tag=[call_number]
+[last_To:]
+Call-ID: [call_id]
+CSeq: 1 ACK
+Max-Forwards: 70
+[routes]
+Content-Length: 0
+
+    ]]>
+  </send>
+
+  <send retrans="500" start_txn="bye">
+    <![CDATA[
+BYE [next_url] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port];branch=[branch]
+From: <sip:alice@[local_ip]>;tag=[call_number]
+[last_To:]
+Call-ID: [call_id]
+CSeq: 2 BYE
+Max-Forwards: 70
+[routes]
+Content-Length: 0
+
+    ]]>
+  </send>
+  <recv response="200" response_txn="bye" timeout="3000"/>
+</scenario>
